@@ -254,6 +254,11 @@
         </select>
       </div>
 
+      <!-- Honeypot: hidden from people, bots fill it. If filled, we silently drop the submission. -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+        <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
       <label class="consent">
         <input type="checkbox" required>
         <span>By submitting, you agree that Betty Botello with eXp Realty may contact you by phone, text, or email about your real estate request. Message and data rates may apply. Opt out anytime.</span>
@@ -306,6 +311,8 @@
 
   async function submitLead(e){
     e.preventDefault();
+    // Honeypot: if the hidden field is filled, it's a bot. Show the thank-you but send nothing.
+    if(e.target.company_website && e.target.company_website.value){ showThanks(); return; }
     const btn = document.getElementById("submitBtn");
     btn.disabled = true; btn.textContent = "Sending...";
     const fd = new FormData(e.target);
