@@ -356,7 +356,7 @@
 
     try{
       if(!WEBHOOK_URL.startsWith("http")) throw new Error("no webhook configured");
-      await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const resp = await fetch(WEBHOOK_URL,{method:"POST",body:JSON.stringify(payload)}); if(!resp.ok) throw new Error("webhook "+resp.status);
       showThanks();
     }catch(err){
       // Still show the guide so the visitor isn't stuck; Betty follows up manually.
